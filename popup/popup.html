@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>TuneSage</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        padding: 10px;
-        width: 220px;
-      }
-      #songTitle {
-        font-size: 14px;
-        margin-top: 10px;
-        color: #333;
-      }
-    </style>
-  </head>
-  <body>
-    <h3>SongSave+</h3>
-    <p id="songTitle">Loading...</p>
-    <script src="popup.js"></script>
-  </body>
+
+<head>
+  <title>TuneSage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <h2>SongSave+</h2>
+  <div id="current">
+    <p id="songTitle">Detecting song...</p>
+    <button id="addSong">Add to List</button>
+  </div>
+
+  <hr />
+
+  <h3>Saved Songs</h3>
+  <ul id="songList"></ul>
+
+  <button id="copyBtn">Copy All</button>
+  <button id="exportBtn">Export JSON</button>
+  <button id="clearBtn">Clear List</button>
+  <script src="popup.js"></script>
+</body>
+
 </html>

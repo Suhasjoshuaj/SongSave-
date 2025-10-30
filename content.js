@@ -1,19 +1,15 @@
 // This script runs inside the YouTube page and reads the video title
 function getYouTubeTitle() {
   // Try to get the <h1> element on a YouTube watch page
-  const titleElement = document.querySelector("h1.title, h1 yt-formatted-string");
-
-  if (titleElement) {
-    return titleElement.innerText.trim();
-  } else {
-    return document.title; // fallback to tab title
-  }
+const title =
+    document.querySelector("h1.title, h1 yt-formatted-string")?.innerText ||
+    document.title;
+  return title.trim();  //fallback to document.title if h1 not found
 }
 
 // Listen for messages from popup.js
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === "getTitle") {
-    const title = getYouTubeTitle();
-    sendResponse({ title });
+chrome.runtime.onMessage.addListener((req, sender, sendResponse) => {
+  if (req.action === "getTitle") {
+    sendResponse({ title: getYouTubeTitle() });
   }
 });
