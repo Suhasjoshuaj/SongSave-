@@ -3,7 +3,13 @@
   "name": "SongSave+",
   "version": "1.0",
   "description": "Detects and saves current YouTube song titles.",
-  "permissions": ["activeTab", "scripting", "tabs", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "identity"
+  ],
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://music.youtube.com/*"
@@ -14,10 +20,15 @@
         "*://*.youtube.com/*",
         "*://music.youtube.com/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "./popup/popup.html",
     "default_title": "SongSave+",

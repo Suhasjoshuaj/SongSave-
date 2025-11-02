@@ -75,3 +75,25 @@ function renderList() {
   const list = document.getElementById("songList");
   list.innerHTML = songList.map((s, i) => `<li>${i + 1}. ${s}</li>`).join("");
 }
+
+
+// Spotify API integration.
+document.getElementById("connectSpotify").addEventListener("click", () => {
+  chrome.runtime.sendMessage({ action: "openSpotifyAuthTab" });
+});
+
+
+async function getSpotifyProfile() {
+  const { spotifyToken } = await chrome.storage.local.get("spotifyToken");
+  if (!spotifyToken) {
+    console.warn("Not logged in to Spotify");
+    return null;
+  }
+
+  const res = await fetch("https://api.spotify.com/v1/me", {
+    headers: { Authorization: `Bearer ${spotifyToken}` },
+  });
+  const data = await res.json();
+  console.log("Spotify profile:", data);
+  return data;
+}
